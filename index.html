@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Отчёт AkStar Academy по продажам, посещениям и аудитории Чёрной пятницы 2026 года.">
+    <title>Чёрная пятница 2026 — AkStar Academy</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script defer src="data.js"></script>
+    <script defer src="dashboard.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#overview">К показателям</a>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="#overview" aria-label="AkStar Academy, к обзору">
+                <span class="brand-symbol" aria-hidden="true">AK</span>
+                <span class="brand-name">AkStar Academy</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="page-frame">
+        <aside class="sidebar">
+            <nav class="section-nav" aria-label="Разделы дашборда">
+                <a href="#overview">Обзор</a>
+                <a href="#dynamics">Динамика</a>
+                <a href="#products">Продукты</a>
+                <a href="#game">Путь гитариста</a>
+                <a href="#sources">Источники</a>
+                <a href="#methodology">Методика</a>
+            </nav>
+        </aside>
+
+        <main class="dashboard" id="overview" tabindex="-1">
+            <header class="overview-header">
+                <div>
+                    <p class="campaign-period"><time datetime="2026-11-26">26</time>–<time datetime="2026-11-30">30 ноября 2026</time></p>
+                    <h1>Чёрная пятница</h1>
+                    <p class="overview-description">Продажи лендинга, интерес к продуктам и вклад аудитории «Пути гитариста».</p>
+                </div>
+                <div class="snapshot">
+                    <p class="snapshot-label">Сверка с GetCourse</p>
+                    <p class="snapshot-date"><time datetime="2026-12-02">2 декабря 2026</time></p>
+                </div>
+            </header>
+
+            <noscript><p class="panel noscript">Для просмотра показателей включите JavaScript в браузере.</p></noscript>
+            <div class="metric-grid" id="summary" aria-label="Ключевые показатели"></div>
+
+            <section id="dynamics" aria-labelledby="dynamics-title">
+                <div class="section-heading">
+                    <h2 id="dynamics-title">Динамика и воронка</h2>
+                    <p>Показатели по дням акции, время московское.</p>
+                </div>
+                <div class="analysis-grid">
+                    <article class="panel daily-panel" aria-labelledby="daily-title">
+                        <div class="panel-heading">
+                            <h3 id="daily-title">По дням</h3>
+                            <div class="segmented" role="group" aria-label="Показатель графика">
+                                <button type="button" data-metric="receipts" aria-pressed="true">Выручка</button>
+                                <button type="button" data-metric="paid" aria-pressed="false">Оплаты</button>
+                                <button type="button" data-metric="visitors" aria-pressed="false">Посещения</button>
+                            </div>
+                        </div>
+                        <div id="daily-chart" class="daily-chart" aria-live="polite"></div>
+                        <p id="daily-note" class="panel-note insight-note"></p>
+                        <details class="daily-details">
+                            <summary>Таблица по дням</summary>
+                            <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица по дням акции">
+                                <table id="daily-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Дата</th>
+                                            <th scope="col">ID посещений</th>
+                                            <th scope="col">Открыли карточку</th>
+                                            <th scope="col">Заказы</th>
+                                            <th scope="col">Оплаты</th>
+                                            <th scope="col">Выручка</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="panel funnel-panel" aria-labelledby="funnel-title">
+                        <div class="panel-heading">
+                            <h3 id="funnel-title">Воронка лендинга</h3>
+                        </div>
+                        <div class="funnel" id="funnel"></div>
+                        <p id="funnel-note" class="panel-note">Этапы сгруппированы по ID посещения. Заказ можно было оформить прямо с витрины.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="products" aria-labelledby="products-title">
+                <div class="section-heading">
+                    <h2 id="products-title">Спрос по продуктам</h2>
+                    <p>Открытия карточек и переходы к оформлению за время акции. Оплаты по заказам акции учтены на 2 декабря.</p>
+                </div>
+                <article class="panel product-panel" aria-label="Показатели по продуктам">
+                    <div class="table-tools">
+                        <label class="field">
+                            <span>Поиск по продуктам</span>
+                            <input id="product-search" type="search" placeholder="Например, фингерстайл" autocomplete="off">
+                        </label>
+                        <label class="field">
+                            <span>Категория</span>
+                            <select id="product-category">
+                                <option value="all">Все категории</option>
+                                <option value="course">Курсы</option>
+                                <option value="subscription">Подписка</option>
+                                <option value="workshop">Мастер-классы и материалы</option>
+                            </select>
+                        </label>
+                        <p class="result-count" id="product-count" role="status"></p>
+                    </div>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица показателей по продуктам">
+                        <table id="products-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col"><button type="button" data-sort="name">Продукт</button></th>
+                                    <th scope="col"><button type="button" data-sort="opened">Открыли карточку</button></th>
+                                    <th scope="col"><button type="button" data-sort="began">Начали оформление</button></th>
+                                    <th scope="col"><button type="button" data-sort="orders">Заказы</button></th>
+                                    <th scope="col"><button type="button" data-sort="paid">Оплаты</button></th>
+                                    <th scope="col" aria-sort="descending"><button type="button" data-sort="receipts">Выручка</button></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="product-insights" id="product-insights"></div>
+                </article>
+            </section>
+
+            <section id="game" aria-labelledby="game-title">
+                <div class="section-heading">
+                    <h2 id="game-title">Аудитория «Пути гитариста»</h2>
+                    <p>Покупатели, зарегистрированные в игре до момента оплаты.</p>
+                </div>
+                <div class="metric-grid game-metrics" id="game-kpis" aria-label="Ключевые показатели аудитории игры"></div>
+                <article class="panel" aria-labelledby="game-table-title">
+                    <div class="panel-heading">
+                        <h3 id="game-table-title">Покупатели из игры</h3>
+                    </div>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица покупателей из игры">
+                        <table id="game-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Сегмент</th>
+                                    <th scope="col">Покупатели</th>
+                                    <th scope="col">Оплаты</th>
+                                    <th scope="col">Выручка</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <p id="game-note" class="panel-note">Сегменты пересекаются. Активность подтверждается входом в игру, открытием или выполнением урока до оплаты.</p>
+                </article>
+            </section>
+
+            <section id="sources" aria-labelledby="sources-title">
+                <div class="section-heading">
+                    <h2 id="sources-title">Источники и рассылки</h2>
+                    <p>Первый зафиксированный источник посещения и отдельная сверка по меткам рассылок.</p>
+                </div>
+                <div class="analysis-grid sources-grid">
+                    <article class="panel" aria-labelledby="sources-table-title">
+                        <div class="panel-heading">
+                            <h3 id="sources-table-title">Трафик и продажи</h3>
+                        </div>
+                        <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица источников">
+                            <table id="sources-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Источник</th>
+                                        <th scope="col">ID посещений</th>
+                                        <th scope="col">Оплаты</th>
+                                        <th scope="col">Выручка</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <p id="source-note" class="panel-note">Выручка по источникам учитывает поступления во время акции.</p>
+                    </article>
+                    <article class="panel" aria-labelledby="messages-title">
+                        <div class="panel-heading">
+                            <h3 id="messages-title">Рассылки игры</h3>
+                        </div>
+                        <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица рассылок игры">
+                            <table id="messages-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Дата</th>
+                                        <th scope="col">Рассылка</th>
+                                        <th scope="col">Принято API</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <p id="message-note" class="panel-note">Открытия сообщений не измерялись. Оплаты с метками рассылок уже входят в выручку лендинга.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="methodology" aria-labelledby="methodology-title">
+                <div class="section-heading">
+                    <h2 id="methodology-title">Методика</h2>
+                </div>
+                <div class="panel methodology-panel">
+                    <dl class="method-list">
+                        <div>
+                            <dt>Границы акции</dt>
+                            <dd>С 00:00 26 ноября до 00:00 1 декабря по Москве. Общая выручка по заказам этого периода включает три оплаты 1 декабря на 32 480 ₽.</dd>
+                        </div>
+                        <div>
+                            <dt>Посещения и покупатели</dt>
+                            <dd>Посещения сгруппированы по ID сессии, покупатели — по контакту. Один посетитель может иметь несколько ID и открыть несколько продуктов.</dd>
+                        </div>
+                        <div>
+                            <dt>Сопоставление с игрой</dt>
+                            <dd>По email или однозначному совпадению телефона. Участник входит в сегмент, если регистрация в игре предшествовала оплате.</dd>
+                        </div>
+                        <div>
+                            <dt>Учёт выручки</dt>
+                            <dd>Полностью оплаченные заказы, созданные через лендинг. Суммы взяты из GetCourse на 2 декабря. Продажи по отдельным заказам менеджеров остаются за пределами отчёта.</dd>
+                        </div>
+                    </dl>
+                    <p class="panel-note status-note" id="status-note"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
