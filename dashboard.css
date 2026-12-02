@@ -222,6 +222,28 @@ h1 {
 }
 
 .metric-note { color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+.buyer-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 14px; }
+.buyer-base { margin-top: 14px; }
+.buyer-base-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0 20px 14px;
+}
+.buyer-base-grid > div {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+}
+.buyer-base-grid dt { color: var(--muted); font-size: .875rem; }
+.buyer-base-grid dd {
+    margin: 4px 0 0;
+    font-weight: 750;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
 .game-metrics { margin-bottom: 14px; }
 .game-metrics .metric-value { color: var(--teal); }
 
@@ -455,7 +477,7 @@ table {
     text-align: left;
 }
 
-#daily-table, #game-table { min-width: 510px; }
+#daily-table, #buyer-table, #game-table { min-width: 510px; }
 #products-table { min-width: 695px; }
 
 th, td {
@@ -524,6 +546,7 @@ thead th[aria-sort] button { color: var(--accent); }
 }
 
 .method-list dd { color: var(--muted); font-size: .875rem; }
+.buyer-method:has(dd:empty) { display: none; }
 .status-note:not(:empty) { padding-top: 14px; border-top: 1px solid var(--line-soft); }
 .status-note:empty { display: none; }
 
@@ -538,6 +561,7 @@ thead th[aria-sort] button { color: var(--accent); }
 @media (max-width: 800px) {
     .analysis-grid, .sources-grid { grid-template-columns: minmax(0, 1fr); }
     .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .buyer-metrics .metric-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .metric-card { min-height: 0; }
     .metric-value { font-size: clamp(1.45rem, 4vw, 2.15rem); }
 

@@ -217,6 +217,75 @@ const collection = productById("five-breakdowns");
 const membership = productById("akstar-plus");
 setNote("product-insights", `Две ступени фингерстайла дали ${share(fingerstyle, totals.receipts)} поступлений. «Сборник 5 разборов» открыли ${collection.opened} ID, оплат было ${collection.paid}. У «Акстар+» оплатили ${membership.paid} из ${membership.orders} заказов.`);
 
+function showBuyerCohorts(report) {
+    const { school, campaign } = report;
+    const { segments, coverage, unmatched } = campaign;
+    const scopeButtons = document.querySelectorAll("button[data-buyer-scope]");
+    const definitions = [
+        ["Новый профиль", segments.new, "Профиль появился 26–30 ноября"],
+        ["В базе, первая оплата", segments.existing_first, "Профиль создан до акции, прежней полной оплаты в выгрузке нет"],
+        ["В базе, повторная покупка", segments.existing_repeat, "Есть полная оплата до 26 ноября"],
+    ];
+
+    function renderSegments(scope) {
+        const prefix = scope === "core" ? "core_" : "";
+        const keys = ["buyers", "orders", "kopecks"].map(key => prefix + key);
+        const firstBuyers = segments.new[keys[0]] + segments.existing_first[keys[0]];
+        const allBuyers = firstBuyers + segments.existing_repeat[keys[0]] + segments.unknown[keys[0]];
+
+        cards("buyer-kpis", definitions.map(([label, segment, note]) => [label, number(segment[keys[0]]), note]));
+        const rows = definitions.map(([label, segment]) => [
+            label, number(segment[keys[0]]), number(segment[keys[1]]), money(segment[keys[2]]),
+        ]);
+        if (segments.unknown[keys[0]]) {
+            rows.push(["Сегмент не подтверждён", ...keys.map((key, index) => index === 2 ? money(segments.unknown[key]) : number(segments.unknown[key]))]);
+        }
+        if (unmatched[keys[1]]) {
+            rows.push(["Заказы без совпадения с профилем", "—", number(unmatched[keys[1]]), money(unmatched[keys[2]])]);
+        }
+        table("buyer-table", rows);
+        setNote("buyer-note", `${number(firstBuyers)} из ${number(allBuyers)} сопоставленных покупателей впервые оплатили заказ в GetCourse. Из них ${number(segments.existing_first[keys[0]])} уже были в базе до акции.`);
+        for (const button of scopeButtons) {
+            button.setAttribute("aria-pressed", String(button.dataset.buyerScope === scope));
+        }
+    }
+
+    for (const button of scopeButtons) {
+        button.addEventListener("click", () => renderSegments(button.dataset.buyerScope));
+    }
+    renderSegments("all");
+
+    const baseItems = [
+        ["Всего профилей в выгрузке", school.profiles.total],
+        ["Созданы до 26 ноября", school.profiles.before],
+        ["Созданы 26–30 ноября", school.profiles.during],
+        ["До акции уже покупали", school.prior_purchase_split.prior],
+        ["В базе до акции, без прежней оплаты", school.prior_purchase_split.without_prior],
+    ];
+    const base = document.getElementById("buyer-base-figures");
+    base.replaceChildren(...baseItems.map(([label, value]) => {
+        const item = node("div");
+        item.append(node("dt", "", label), node("dd", "", number(value)));
+        return item;
+    }));
+
+    table("buyer-signups-table", Object.entries(school.daily_new).map(([day, count]) => [
+        date(day, longDates), number(count),
+    ]));
+    setNote("buyer-base-note", `С заказами лендинга совпали ${number(segments.new.buyers)} новых профилей из ${number(school.profiles.during)}, созданных в школе за дни акции. Ещё ${number(school.profiles.after)} профилей созданы после акции до выгрузки.`);
+    const yearAgo = campaign.recency.before_365_days;
+    if (yearAgo > 0) {
+        setNote("buyer-status", `У ${number(yearAgo)} повторных покупателей последняя оплата до акции была более года назад.`);
+    }
+    const matching = coverage.matched_by_email_orders
+        ? ` Связь для ${number(coverage.matched_by_email_orders)} заказа проверена по однозначному совпадению email.`
+        : "";
+    setNote("buyer-methodology", `Покупатели в этом блоке сгруппированы по ID профиля в GetCourse, поэтому число может отличаться от подсчёта по контактам лендинга. История учитывает завершённые платные заказы с датой оплаты ранее 26 ноября 00:00 МСК.${matching}`);
+    document.getElementById("buyers").hidden = false;
+}
+
+if (data.buyerCohorts) showBuyerCohorts(data.buyerCohorts);
+
 const players = game.knownAtCheckout;
 const others = game.othersAtCheckout;
 cards("game-kpis", [

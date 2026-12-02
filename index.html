@@ -6,9 +6,9 @@
     <meta name="color-scheme" content="dark">
     <meta name="description" content="Отчёт AkStar Academy по продажам, посещениям и аудитории Чёрной пятницы 2026 года.">
     <title>Чёрная пятница 2026 — AkStar Academy</title>
-    <link rel="stylesheet" href="dashboard.css">
-    <script defer src="data.js"></script>
-    <script defer src="dashboard.js"></script>
+    <link rel="stylesheet" href="dashboard.css?v=cohorts-20261202">
+    <script defer src="data.js?v=cohorts-20261202"></script>
+    <script defer src="dashboard.js?v=cohorts-20261202"></script>
 </head>
 <body>
     <a class="skip-link" href="#overview">К показателям</a>
@@ -27,6 +27,7 @@
                 <a href="#overview">Обзор</a>
                 <a href="#dynamics">Динамика</a>
                 <a href="#products">Продукты</a>
+                <a href="#buyers">Покупатели</a>
                 <a href="#game">Путь гитариста</a>
                 <a href="#sources">Источники</a>
                 <a href="#methodology">Методика</a>
@@ -136,6 +137,59 @@
                 </article>
             </section>
 
+            <section id="buyers" aria-labelledby="buyers-title" hidden>
+                <div class="section-heading">
+                    <h2 id="buyers-title">Покупатели в GetCourse</h2>
+                    <p>Когда покупатели появились в базе и были ли у них оплаты до акции.</p>
+                </div>
+                <div class="metric-grid buyer-metrics" id="buyer-kpis" aria-label="Ключевые показатели по покупателям"></div>
+                <article class="panel" aria-labelledby="buyer-table-title">
+                    <div class="panel-heading daily-heading">
+                        <h3 id="buyer-table-title">Покупки по сегментам</h3>
+                        <div class="segmented" role="group" aria-label="Какие покупки учитывать">
+                            <button type="button" data-buyer-scope="all" aria-pressed="true">Все продукты</button>
+                            <button type="button" data-buyer-scope="core" aria-pressed="false">Основные курсы</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица сегментов покупателей">
+                        <table id="buyer-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Сегмент</th>
+                                    <th scope="col">Покупатели</th>
+                                    <th scope="col">Заказы</th>
+                                    <th scope="col">Поступления</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <p id="buyer-note" class="panel-note insight-note"></p>
+                    <p id="buyer-status" class="panel-note insight-note"></p>
+                </article>
+                <article class="panel buyer-base" aria-labelledby="buyer-base-title">
+                    <div class="panel-heading">
+                        <h3 id="buyer-base-title">Вся база школы</h3>
+                    </div>
+                    <dl class="buyer-base-grid" id="buyer-base-figures"></dl>
+                    <p class="panel-note" id="buyer-base-note"></p>
+                    <details class="daily-details">
+                        <summary>Новые профили по дням</summary>
+                        <div class="table-wrap" tabindex="0" role="region" aria-label="Новые профили GetCourse по дням">
+                            <table id="buyer-signups-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Дата</th>
+                                        <th scope="col">Новые профили школы</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </details>
+                </article>
+            </section>
+
             <section id="game" aria-labelledby="game-title">
                 <div class="section-heading">
                     <h2 id="game-title">Аудитория «Пути гитариста»</h2>
@@ -230,6 +284,10 @@
                         <div>
                             <dt>Учёт выручки</dt>
                             <dd>Полностью оплаченные заказы, созданные через лендинг. Суммы взяты из GetCourse на 2 декабря. Продажи по отдельным заказам менеджеров остаются за пределами отчёта.</dd>
+                        </div>
+                        <div class="buyer-method">
+                            <dt>Сегменты покупателей GetCourse</dt>
+                            <dd id="buyer-methodology"></dd>
                         </div>
                     </dl>
                     <p class="panel-note status-note" id="status-note"></p>

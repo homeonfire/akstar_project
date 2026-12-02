@@ -358,5 +358,77 @@ window.AKSTAR_CAMPAIGN = {
     "orders": 12,
     "paid": 10,
     "receipts": 5032000
+  },
+  "buyerCohorts": {
+    "school": {
+      "profiles": {
+        "total": 26167,
+        "before": 25946,
+        "during": 182,
+        "after": 39
+      },
+      "daily_new": {
+        "2026-11-26": 41,
+        "2026-11-27": 28,
+        "2026-11-28": 31,
+        "2026-11-29": 36,
+        "2026-11-30": 46
+      },
+      "prior_purchase_split": {
+        "prior": 7415,
+        "without_prior": 18531
+      }
+    },
+    "campaign": {
+      "segments": {
+        "new": {
+          "buyers": 65,
+          "orders": 72,
+          "kopecks": 47084777,
+          "core_buyers": 47,
+          "core_orders": 49,
+          "core_kopecks": 45267777
+        },
+        "existing_first": {
+          "buyers": 22,
+          "orders": 26,
+          "kopecks": 17554000,
+          "core_buyers": 15,
+          "core_orders": 15,
+          "core_kopecks": 16585000
+        },
+        "existing_repeat": {
+          "buyers": 63,
+          "orders": 76,
+          "kopecks": 45952506,
+          "core_buyers": 27,
+          "core_orders": 28,
+          "core_kopecks": 35818506
+        },
+        "unknown": {
+          "buyers": 0,
+          "orders": 0,
+          "kopecks": 0,
+          "core_buyers": 0,
+          "core_orders": 0,
+          "core_kopecks": 0
+        }
+      },
+      "coverage": {
+        "matched_by_email_orders": 1
+      },
+      "unmatched": {
+        "orders": 0,
+        "kopecks": 0,
+        "core_orders": 0,
+        "core_kopecks": 0
+      },
+      "recency": {
+        "within_30_days": 20,
+        "31_to_90_days": 13,
+        "91_to_365_days": 19,
+        "before_365_days": 11
+      }
+    }
   }
 };
